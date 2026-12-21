@@ -46,6 +46,19 @@ jobs:
           cp -r docs/dist/. site/
           cp -r landing/dist/. site/
           cp docs/dist/swagger.html docs/dist/openapi.json site/
+      - name: Unified sitemap index
+        run: |
+          cd site
+          rm -f sitemap-index.xml sitemap-docs-index.xml sitemap-landing-index.xml
+          {
+            echo '<?xml version="1.0" encoding="UTF-8"?>'
+            echo '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+            for f in sitemap-landing-*.xml sitemap-docs-*.xml; do
+              echo "  <sitemap><loc>https://synergianet.netlify.app/$f</loc></sitemap>"
+            done
+            echo '</sitemapindex>'
+          } > sitemap-index.xml
+          cat sitemap-index.xml
       - name: Deploy
         run: npx --yes netlify-cli@27.23.1 deploy --prod --no-build --dir=site
         env:

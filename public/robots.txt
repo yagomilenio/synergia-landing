@@ -3,5 +3,4 @@ User-agent: *
 Allow: /
 
 # Sitemaps
-Sitemap: https://synergianet.netlify.app/sitemap.xml
 Sitemap: https://synergianet.netlify.app/sitemap-index.xml
