@@ -1,11 +1,12 @@
 import { useReveal } from '../hooks/useReveal'
 import { Terminal, Shield, Play } from 'lucide-react'
 import { useLanguage, TRANSLATIONS } from '../utils/i18n'
+import { docsUrl } from '../siteConfig'
 import './QuickStart.css'
 
-export default function QuickStart() {
+export default function QuickStart({ lang: langProp }) {
   const { ref, isVisible } = useReveal()
-  const [lang] = useLanguage()
+  const [lang] = useLanguage(langProp)
   const t = TRANSLATIONS[lang]
 
   return (
@@ -63,7 +64,7 @@ base_url = wss://{websocket-endpoint}
 base_port = 443
 EOF`}</code>
               </pre>
-              <a href="https://yagomilenio.github.io/synergia-docs/docs/configuracion-servidor/" target="_blank" rel="noreferrer" className="quickstart__doc-link">
+              <a href={docsUrl(lang, '/docs/configuracion-servidor/')} target="_blank" rel="noreferrer" className="quickstart__doc-link">
                 {t.quickstart.step2_link}
               </a>
             </div>
@@ -88,7 +89,7 @@ synergia login-github
 # Iniciar planificador automático / Run automated scheduler
 synergia start-scheduler --mode round-robin`}</code>
               </pre>
-              <a href="https://yagomilenio.github.io/synergia-docs/docs/cli/#comandos-de-autenticación-y-cuentas" target="_blank" rel="noreferrer" className="quickstart__doc-link">
+              <a href={docsUrl(lang, `/docs/cli/#${lang === 'en' ? 'authentication-and-account-commands' : 'comandos-de-autenticación-y-cuentas'}`)} target="_blank" rel="noreferrer" className="quickstart__doc-link">
                 {t.quickstart.step3_link}
               </a>
             </div>

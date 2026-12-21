@@ -9,9 +9,9 @@ function cellClass(value) {
   return 'cell--neutral'
 }
 
-export default function Comparison() {
+export default function Comparison({ lang: langProp }) {
   const { ref, isVisible } = useReveal()
-  const [lang] = useLanguage()
+  const [lang] = useLanguage(langProp)
   const t = TRANSLATIONS[lang]
 
   const COLUMNS = t.comparison.cols

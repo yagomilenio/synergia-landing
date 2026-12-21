@@ -5,9 +5,9 @@ import './Security.css'
 
 const ICONS = [Box, ShieldCheck, KeyRound, FileCheck2]
 
-export default function Security() {
+export default function Security({ lang: langProp }) {
   const { ref, isVisible } = useReveal()
-  const [lang] = useLanguage()
+  const [lang] = useLanguage(langProp)
   const t = TRANSLATIONS[lang]
 
   const LAYERS = t.security.features.map((item, i) => ({

@@ -3,4 +3,5 @@ User-agent: *
 Allow: /
 
 # Sitemaps
-Sitemap: https://yagomilenio.github.io/synergia-landing/sitemap.xml
+Sitemap: https://synergianet.netlify.app/sitemap.xml
+Sitemap: https://synergianet.netlify.app/sitemap-index.xml

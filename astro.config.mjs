@@ -20,8 +20,8 @@ function remarkMermaid() {
 }
 
 export default defineConfig({
-  site: 'https://yagomilenio.github.io',
-  base: '/synergia-landing/',
+  site: 'https://synergianet.netlify.app',
+  base: '/',
   markdown: {
     remarkPlugins: [
       remarkMermaid,

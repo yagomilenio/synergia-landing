@@ -2,13 +2,15 @@ import { useEffect, useState } from 'react'
 import { Sun, Moon } from 'lucide-react'
 import './Navbar.css'
 import { SITE } from '../siteConfig'
-import { useLanguage, TRANSLATIONS } from '../utils/i18n'
+import { useLanguage, getAlternatePath, TRANSLATIONS } from '../utils/i18n'
 
-export default function Navbar() {
+export default function Navbar({ lang: langProp }) {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const [theme, setTheme] = useState('dark')
-  const [lang, setLang] = useLanguage()
+  const [lang] = useLanguage(langProp)
+  // Cada idioma tiene su propia URL: se navega a la otra versión conservando el #hash
+  const goToOtherLang = () => { window.location.assign(getAlternatePath(lang) + window.location.hash) }
   const t = TRANSLATIONS[lang]
 
   const LINKS = [
@@ -67,7 +69,7 @@ export default function Navbar() {
 
         <div className="nav__cta">
           <button
-            onClick={() => setLang(lang === 'es' ? 'en' : 'es')}
+            onClick={goToOtherLang}
             className="nav__lang-btn"
             title={lang === 'es' ? 'Switch to English' : 'Cambiar a Español'}
           >
@@ -103,7 +105,7 @@ export default function Navbar() {
           {LINKS.map((l) => (
             <a key={l.href} href={l.href} {...(l.external ? { target: '_blank', rel: 'noreferrer' } : {})} onClick={() => setOpen(false)}>{l.label}</a>
           ))}
-          <button onClick={() => { setLang(lang === 'es' ? 'en' : 'es'); setOpen(false); }} className="nav__mobile-lang-btn">
+          <button onClick={() => { setOpen(false); goToOtherLang(); }} className="nav__mobile-lang-btn">
             {lang === 'es' ? 'English' : 'Español'}
           </button>
           <button onClick={toggleTheme} className="nav__mobile-theme-btn">

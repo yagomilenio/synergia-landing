@@ -1,14 +1,14 @@
 import { useState, useEffect } from 'react'
 import { Github, BookOpen } from 'lucide-react'
-import { SITE } from '../siteConfig'
+import { SITE, docsUrl } from '../siteConfig'
 import { useReveal } from '../hooks/useReveal'
 import { useLanguage, TRANSLATIONS } from '../utils/i18n'
 import './Footer.css'
 
-export default function Footer({ hideCTA = false }) {
+export default function Footer({ hideCTA = false, lang: langProp }) {
   const { ref, isVisible } = useReveal()
   const [theme, setTheme] = useState('dark')
-  const [lang] = useLanguage()
+  const [lang] = useLanguage(langProp)
   const t = TRANSLATIONS[lang]
 
   useEffect(() => {
@@ -42,7 +42,7 @@ export default function Footer({ hideCTA = false }) {
               <a href={SITE.clientRepoUrl} target="_blank" rel="noreferrer" className="btn btn--ghost">
                 <Github size={16} strokeWidth={1.5} /> {t.footer.cta_btn_client}
               </a>
-              <a href="https://yagomilenio.github.io/synergia-docs/docs/introduccion/" target="_blank" rel="noreferrer" className="btn btn--ghost">
+              <a href={docsUrl(lang, '/docs/introduccion/')} target="_blank" rel="noreferrer" className="btn btn--ghost">
                 <BookOpen size={16} strokeWidth={1.5} /> {t.footer.cta_btn_docs}
               </a>
             </div>

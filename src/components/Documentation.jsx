@@ -1,7 +1,7 @@
 import { BookOpen, Boxes, ShieldCheck, Database, Rocket, Terminal as TerminalIcon, Coins } from 'lucide-react'
 import { useReveal } from '../hooks/useReveal'
 import { useLanguage, TRANSLATIONS } from '../utils/i18n'
-import { SITE } from '../siteConfig'
+import { SITE, docsUrl } from '../siteConfig'
 import './Documentation.css'
 
 const ICONS = [Rocket, Boxes, ShieldCheck, Database, TerminalIcon, Coins]
@@ -14,16 +14,16 @@ const HREFS = [
   SITE.docs.economicModel,
 ]
 
-export default function Documentation() {
+export default function Documentation({ lang: langProp }) {
   const { ref, isVisible } = useReveal()
-  const [lang] = useLanguage()
+  const [lang] = useLanguage(langProp)
   const t = TRANSLATIONS[lang]
 
   const DOCS = t.docsSection.cards.map((card, i) => ({
     icon: ICONS[i],
     title: card.title,
     desc: card.desc,
-    href: HREFS[i],
+    href: docsUrl(lang, HREFS[i]),
   }))
 
   return (

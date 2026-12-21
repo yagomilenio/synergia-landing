@@ -11,19 +11,23 @@ export const SITE = {
 
   // Documentación técnica completa (repositorio externo synergia-docs).
   docs: {
-    arquitectura: 'https://yagomilenio.github.io/synergia-docs/docs/arquitectura/',
-    flujoDeTareas: 'https://yagomilenio.github.io/synergia-docs/docs/flujo-de-tareas/',
-    seguridad: 'https://yagomilenio.github.io/synergia-docs/docs/seguridad/',
-    modeloDeDatos: 'https://yagomilenio.github.io/synergia-docs/docs/modelo-de-datos/',
-    guiaDeDespliegue: 'https://yagomilenio.github.io/synergia-docs/docs/despliegue/',
-    configReference: 'https://yagomilenio.github.io/synergia-docs/docs/config-toml/',
-    cliReference: 'https://yagomilenio.github.io/synergia-docs/docs/cli/',
-    apiReference: 'https://yagomilenio.github.io/synergia-docs/docs/api-rest/',
-    wsReference: 'https://yagomilenio.github.io/synergia-docs/docs/api-websocket/',
-    economicModel: 'https://yagomilenio.github.io/synergia-docs/docs/modelo-economico/',
-    primerosPasos: 'https://yagomilenio.github.io/synergia-docs/docs/primeros-pasos/',
+    arquitectura: '/docs/arquitectura/',
+    flujoDeTareas: '/docs/flujo-de-tareas/',
+    seguridad: '/docs/seguridad/',
+    modeloDeDatos: '/docs/modelo-de-datos/',
+    guiaDeDespliegue: '/docs/despliegue/',
+    configReference: '/docs/config-toml/',
+    cliReference: '/docs/cli/',
+    apiReference: '/docs/api-rest/',
+    wsReference: '/docs/api-websocket/',
+    economicModel: '/docs/modelo-economico/',
+    primerosPasos: '/docs/primeros-pasos/',
   },
 
   // Tareas de ejemplo publicadas como repos GitHub independientes (ver TaskShowcase).
   exampleTasksRepoOwner: 'yagomilenio',
 }
+
+// La documentación tiene versión en español (/docs/) y en inglés (/en/docs/) con los mismos slugs.
+export const docsUrl = (lang, url) =>
+  lang === 'en' ? url.replace('/docs/', '/en/docs/') : url

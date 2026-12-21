@@ -4,8 +4,8 @@ import { useReveal } from '../hooks/useReveal'
 import { useLanguage, TRANSLATIONS } from '../utils/i18n'
 import './HowItWorks.css'
 
-export default function HowItWorks() {
-  const [lang] = useLanguage()
+export default function HowItWorks({ lang: langProp }) {
+  const [lang] = useLanguage(langProp)
   const t = TRANSLATIONS[lang]
   const [activeModal, setActiveModal] = useState(null)
 

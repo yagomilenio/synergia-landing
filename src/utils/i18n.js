@@ -1,53 +1,15 @@
-import { useState, useEffect } from 'react';
+// El idioma lo decide la URL: "/" -> es, "/en/" -> en. Cada idioma es una página
+// prerenderizada con su propio contenido, así los buscadores indexan ambas versiones.
+export const LANGS = ['es', 'en'];
+export const DEFAULT_LANG = 'es';
 
-let currentLang = 'es';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
-if (typeof window !== 'undefined') {
-  const urlParams = new URLSearchParams(window.location.search);
-  const urlLang = urlParams.get('lang');
-  if (urlLang === 'en' || urlLang === 'es') {
-    currentLang = urlLang;
-  } else {
-    const savedLang = localStorage.getItem('synergia-lang');
-    if (savedLang === 'en' || savedLang === 'es') {
-      currentLang = savedLang;
-    } else {
-      const browserLang = navigator.language || '';
-      currentLang = browserLang.toLowerCase().startsWith('es') ? 'es' : 'en';
-    }
-  }
-  document.documentElement.lang = currentLang;
-}
+export const getHomePath = (lang) => (lang === 'en' ? `${base}en/` : base);
+export const getAlternatePath = (lang) => getHomePath(lang === 'en' ? 'es' : 'en');
 
-const listeners = new Set();
-
-export const getLanguage = () => currentLang;
-
-export const setLanguage = (lang) => {
-  if (lang !== 'en' && lang !== 'es') return;
-  currentLang = lang;
-  if (typeof window !== 'undefined') {
-    document.documentElement.lang = lang;
-    localStorage.setItem('synergia-lang', lang);
-    const url = new URL(window.location.href);
-    url.searchParams.set('lang', lang);
-    window.history.replaceState({}, '', url.toString());
-  }
-  listeners.forEach((cb) => cb(lang));
-};
-
-export const useLanguage = () => {
-  const [lang, setLangState] = useState(currentLang);
-
-  useEffect(() => {
-    listeners.add(setLangState);
-    return () => {
-      listeners.delete(setLangState);
-    };
-  }, []);
-
-  return [lang, setLanguage];
-};
+// Mantiene la firma [lang] para no tocar el resto de componentes: el idioma llega por prop.
+export const useLanguage = (lang = DEFAULT_LANG) => [LANGS.includes(lang) ? lang : DEFAULT_LANG];
 
 export const TRANSLATIONS = {
   es: {

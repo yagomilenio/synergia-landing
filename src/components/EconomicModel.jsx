@@ -250,10 +250,10 @@ const DURATION_STEPS = [
   3600, 7200, 14400, 28800, 43200, 57600, 86400 // hours up to 24h
 ];
 
-export default function EconomicModel() {
+export default function EconomicModel({ lang: langProp }) {
   const { ref: refCopy, isVisible: isVisibleCopy } = useReveal()
   const { ref: refGrid, isVisible: isVisibleGrid } = useReveal()
-  const [lang] = useLanguage()
+  const [lang] = useLanguage(langProp)
   const t = TRANSLATIONS[lang]
 
   // Interactive Calculator State

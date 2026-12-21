@@ -3,8 +3,8 @@ import { SITE } from '../siteConfig'
 import { useLanguage, TRANSLATIONS } from '../utils/i18n'
 import './Hero.css'
 
-export default function Hero() {
-  const [lang] = useLanguage()
+export default function Hero({ lang: langProp }) {
+  const [lang] = useLanguage(langProp)
   const t = TRANSLATIONS[lang]
 
   const [text, setText] = useState('')

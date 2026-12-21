@@ -16,6 +16,11 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <meta name="theme-color" content="#0a0a0f" />
     <title>Política de Seguridad y Privacidad // Synergia</title>
     <link rel="canonical" href={canonicalURL} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content="Política de Seguridad y Privacidad // Synergia" />
+    <meta property="og:description" content="Política de Seguridad y Privacidad - Plataforma Synergia" />
+    <meta property="og:image" content="https://synergianet.netlify.app/logo.jpg" />
 
     <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json" is:inline>

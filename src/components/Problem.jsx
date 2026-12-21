@@ -2,9 +2,9 @@ import { useReveal } from '../hooks/useReveal'
 import { useLanguage, TRANSLATIONS } from '../utils/i18n'
 import './Problem.css'
 
-export default function Problem() {
+export default function Problem({ lang: langProp }) {
   const { ref, isVisible } = useReveal()
-  const [lang] = useLanguage()
+  const [lang] = useLanguage(langProp)
   const t = TRANSLATIONS[lang]
 
   return (

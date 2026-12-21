@@ -14,9 +14,9 @@ const REPO_URLS = [
   'https://github.com/yagomilenio/foldingathomesynergia',
 ]
 
-export default function TaskShowcase() {
+export default function TaskShowcase({ lang: langProp }) {
   const { ref, isVisible } = useReveal()
-  const [lang] = useLanguage()
+  const [lang] = useLanguage(langProp)
   const t = TRANSLATIONS[lang]
 
   const TASKS = t.showcase.items.map((item, i) => ({

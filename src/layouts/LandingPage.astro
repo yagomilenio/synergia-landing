@@ -1,0 +1,140 @@
+---
+import '../index.css';
+import Navbar from '../components/Navbar';
+import Hero from '../components/Hero';
+import Problem from '../components/Problem';
+import HowItWorks from '../components/HowItWorks';
+import EconomicModel from '../components/EconomicModel';
+import QuickStart from '../components/QuickStart';
+import TaskShowcase from '../components/TaskShowcase';
+import Security from '../components/Security';
+import Documentation from '../components/Documentation';
+import Footer from '../components/Footer';
+import { getHomePath } from '../utils/i18n';
+import { SEO_META } from '../utils/seoMeta';
+
+// Página principal compartida por "/" (es) y "/en/" (en). El idioma lo decide la URL
+// y el contenido llega ya renderizado en ese idioma para que los buscadores lo indexen.
+const { lang = 'es' } = Astro.props;
+const meta = SEO_META[lang];
+const otherLang = lang === 'es' ? 'en' : 'es';
+
+const siteRoot = new URL(import.meta.env.BASE_URL, Astro.site);
+const urlFor = (l) => new URL(getHomePath(l), Astro.site).href;
+const pageUrl = urlFor(lang);
+const ogImage = new URL('logo.jpg', siteRoot).href;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Synergia',
+  url: pageUrl,
+  inLanguage: lang,
+  operatingSystem: 'Linux, macOS, Windows',
+  applicationCategory: 'DeveloperApplication, Utility',
+  description: meta.jsonLdDescription,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  author: {
+    '@type': 'Person',
+    name: 'Yago Manuel Sánchez Moscoso',
+    url: 'https://github.com/yagomilenio',
+  },
+  softwareVersion: '1.0.0',
+  license: 'https://opensource.org/licenses/GPL-3.0',
+};
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/jpeg" href={`${import.meta.env.BASE_URL}logo-small.jpg`} />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={meta.description} />
+    <meta name="theme-color" content="#0a0a0f" />
+    <title>{meta.title}</title>
+    <link rel="canonical" href={pageUrl} />
+
+    <!-- Versiones por idioma -->
+    <link rel="alternate" hreflang="es" href={urlFor('es')} />
+    <link rel="alternate" hreflang="en" href={urlFor('en')} />
+    <link rel="alternate" hreflang="x-default" href={urlFor('es')} />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+    <!-- OpenGraph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:title" content={meta.ogTitle} />
+    <meta property="og:description" content={meta.ogDescription} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content={meta.ogLocale} />
+    <meta property="og:locale:alternate" content={SEO_META[otherLang].ogLocale} />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content={pageUrl} />
+    <meta property="twitter:title" content={meta.ogTitle} />
+    <meta property="twitter:description" content={meta.ogDescription} />
+    <meta property="twitter:image" content={ogImage} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    {lang === 'es' && (
+      <script is:inline define:vars={{ enPath: getHomePath('en') }}>
+        if (new URLSearchParams(window.location.search).get('lang') === 'en') {
+          window.location.replace(enPath + window.location.hash);
+        }
+      </script>
+    )}
+  </head>
+  <body>
+
+    <Navbar lang={lang} client:load />
+    <main>
+      <div class="landing-content">
+        <Hero lang={lang} client:load />
+        <Problem lang={lang} client:visible />
+        <HowItWorks lang={lang} client:visible />
+        <QuickStart lang={lang} client:visible />
+        <TaskShowcase lang={lang} client:visible />
+        <Security lang={lang} client:visible />
+        <Documentation lang={lang} client:visible />
+      </div>
+      <div id="economia-view" style="display: none;">
+        <EconomicModel lang={lang} client:load />
+      </div>
+    </main>
+    <Footer lang={lang} client:visible />
+
+    <script is:inline>
+      function updateView() {
+        const hash = window.location.hash;
+        const landingContent = document.querySelector('.landing-content');
+        const ecoView = document.getElementById('economia-view');
+
+        if (hash === '#economia') {
+          if (landingContent) landingContent.style.display = 'none';
+          if (ecoView) ecoView.style.display = 'block';
+          window.scrollTo(0, 0);
+        } else {
+          if (landingContent) landingContent.style.display = 'block';
+          if (ecoView) ecoView.style.display = 'none';
+        }
+      }
+
+      window.addEventListener('hashchange', updateView);
+      if (document.readyState === 'loading') {
+        window.addEventListener('DOMContentLoaded', updateView);
+      } else {
+        updateView();
+      }
+    </script>
+  </body>
+</html>
